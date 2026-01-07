@@ -1,39 +1,58 @@
-import { useState } from "react";
+import React,{ useState } from "react"
+function App() {
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setpassword] = useState("")
+  const [submittedData,setsubmittedData] = useState(null);
+  const handleSumbit =(e)=>{
+    e.preventDefault();
+    const data = {name,email,password};
+    setsubmittedData(data);
+    setName(" ");
+    setEmail(" ");
+    setpassword(" ");
+    };
 
-function App(){
-const [tasks,setTask]=useState([])
-const [text,setText]=useState("")
+  return (
+    <div>
+      <h1>Form</h1>
+      <form onSubmit={handleSumbit}>
+      <label>Name</label>
+      <input type="text"
+      placeholder="Enter your name"
+      value={name}
+      onChange={(e)=>setName(e.target.value)}
+      required/>
+      <br></br>
 
-const addTask=()=>{
-setTask([...tasks,{name:text,completed:false}])
-setText("")
-}
-const deleteTask=(index)=>{
-setTask(tasks.filter((_,i)=>i !== index))
-}
-  return(
-    <>
-    <h1>To-Do List</h1>
-    <input
-    value={text}
-    onChange={(e)=>setText(e.target.value)}
-    placeholder="Enter task"
-    />
-    <button onClick={addTask}>Add</button>
-    <ul>
-      {tasks.map((task,index)=>(
-        <li key={index}>
-        <input type="checkbox"
-        checked={tasks.cpmpleted}
-        />
-          <span>{task.name}</span>
-          <button onClick={()=>deleteTask(index)}>delete</button>
-        </li>
-      ))}
-      
-    </ul>
-    </>
+<label>Email</label>
+      <input type="Email"
+      placeholder="Enter your email"
+      value={email}
+      onChange={(e)=>setEmail(e.target.value)}
+      required/>
+      <br></br>
 
-  )
-}
-export default App;
+<label>Password</label>
+      <input type="password"
+      placeholder="Enter your password"
+      value={password}
+      onChange={(e)=>setpassword(e.target.value)}
+      required/>
+      <br></br>
+
+      <button type="Submit" className="btn">Submit</button>
+      </form>
+
+      {submittedData && (
+        <div className="output-card">
+        <h2>Submitted Data</h2>
+        <p><strong>Name=</strong>{submittedData.name}</p>
+        <p><strong>Email=</strong>{submittedData.email}</p>
+        <p><strong>password=</strong>{submittedData.password}</p>
+        </div>
+  )}
+  </div>
+        ); 
+      }
+export default App
